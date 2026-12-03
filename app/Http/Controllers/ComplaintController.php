@@ -9,21 +9,17 @@ use Illuminate\Support\Facades\Auth;
 
 class ComplaintController extends Controller
 {
-    // Menampilkan dashboard mahasiswa
+    // Dashboard mahasiswa
     public function dashboard()
     {
         $userId = Auth::id();
 
-        // Menghitung seluruh pengaduan
-        $totalPengaduan = Complaint::where('user_id', $userId)
-            ->count();
+        $totalPengaduan = Complaint::where('user_id', $userId)->count();
 
-        // Menghitung pengaduan yang sedang diproses
         $pengaduanDiproses = Complaint::where('user_id', $userId)
             ->where('status', 'diproses')
             ->count();
 
-        // Menghitung pengaduan yang sudah selesai
         $pengaduanSelesai = Complaint::where('user_id', $userId)
             ->where('status', 'selesai')
             ->count();
@@ -35,20 +31,17 @@ class ComplaintController extends Controller
         ));
     }
 
-    // Menampilkan formulir pengaduan
+    // Form pengaduan
     public function create()
     {
         $categories = Category::where('aktif', true)
             ->orderBy('nama_kategori')
             ->get();
 
-        return view(
-            'mahasiswa.pengaduan.create',
-            compact('categories')
-        );
+        return view('mahasiswa.pengaduan.create', compact('categories'));
     }
 
-    // Menyimpan pengaduan mahasiswa
+    // Menyimpan pengaduan
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -68,13 +61,11 @@ class ComplaintController extends Controller
             'status' => 'diajukan',
         ]);
 
-        // Menyimpan foto jika mahasiswa mengunggahnya
         if ($request->hasFile('foto')) {
-            $path = $request->file('foto')
-                ->store('pengaduan', 'public');
+            $path = $request->file('foto')->store('pengaduan', 'public');
 
             $complaint->images()->create([
-                'path_foto' => $path,
+                'path_foto' => $path
             ]);
         }
 
@@ -83,7 +74,7 @@ class ComplaintController extends Controller
             ->with('success', 'Pengaduan berhasil dikirim!');
     }
 
-    // Menampilkan riwayat pengaduan mahasiswa
+    // Riwayat pengaduan mahasiswa
     public function index()
     {
         $complaints = Complaint::with('category')
@@ -91,13 +82,10 @@ class ComplaintController extends Controller
             ->latest()
             ->get();
 
-        return view(
-            'mahasiswa.pengaduan.index',
-            compact('complaints')
-        );
+        return view('mahasiswa.pengaduan.index', compact('complaints'));
     }
 
-    // Menampilkan detail pengaduan mahasiswa
+    // Detail pengaduan mahasiswa
     public function show($id)
     {
         $complaint = Complaint::with([
@@ -108,9 +96,17 @@ class ComplaintController extends Controller
             ->where('user_id', Auth::id())
             ->findOrFail($id);
 
-        return view(
-            'mahasiswa.pengaduan.show',
-            compact('complaint')
-        );
+        return view('mahasiswa.pengaduan.show', compact('complaint'));
+    }
+
+        // Halaman notifikasi mahasiswa
+    public function notifications()
+    {
+        $notifications = Auth::user()
+            ->notifications()
+            ->latest()
+            ->get();
+
+        return view('mahasiswa.notifications', compact('notifications'));
     }
 }

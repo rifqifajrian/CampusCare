@@ -57,6 +57,7 @@
         padding: 25px;
         border-radius: 15px;
         margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.04);
     }
 
     .menu-card h3 {
@@ -91,6 +92,14 @@
 
     .btn-history:hover {
         background: #475569;
+    }
+
+    .btn-notification {
+        background: #0891b2;
+    }
+
+    .btn-notification:hover {
+        background: #0e7490;
     }
 
     .success-alert {
@@ -130,6 +139,7 @@
     </div>
 @endif
 
+{{-- Sambutan Mahasiswa --}}
 <div class="welcome-box">
     <h2>
         Halo, {{ Auth::user()->name }}! 👋
@@ -165,6 +175,7 @@
 
 </div>
 
+{{-- Buat Pengaduan --}}
 <div class="menu-card">
     <h3>📢 Buat Pengaduan Baru</h3>
 
@@ -180,6 +191,7 @@
     </a>
 </div>
 
+{{-- Riwayat Pengaduan --}}
 <div class="menu-card">
     <h3>📑 Riwayat Pengaduan</h3>
 
@@ -194,6 +206,22 @@
     </a>
 </div>
 
+{{-- Notifikasi --}}
+<div class="menu-card">
+    <h3>🔔 Notifikasi</h3>
+
+    <p>
+        Lihat pemberitahuan terbaru mengenai perubahan
+        status pengaduan dan tanggapan dari Admin.
+    </p>
+
+    <a href="{{ route('mahasiswa.notifications') }}"
+       class="btn-small btn-notification">
+        Lihat Notifikasi
+    </a>
+</div>
+
+{{-- Logout --}}
 <form action="{{ route('logout') }}" method="POST">
     @csrf
 
