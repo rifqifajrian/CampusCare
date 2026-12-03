@@ -87,8 +87,10 @@
 
     .btn-history {
         background: #64748b;
-        cursor: not-allowed;
-        opacity: .7;
+    }
+
+    .btn-history:hover {
+        background: #475569;
     }
 
     .success-alert {
@@ -129,7 +131,6 @@
 @endif
 
 <div class="welcome-box">
-
     <h2>
         Halo, {{ Auth::user()->name }}! 👋
     </h2>
@@ -139,33 +140,32 @@
         Laporkan kerusakan fasilitas kampus dan
         pantau perkembangan pengaduan kamu di sini.
     </p>
-
 </div>
 
+{{-- Statistik Pengaduan --}}
 <div class="stats-grid">
 
     <div class="stat-card">
         <div class="stat-icon">📋</div>
-        <h3>0</h3>
+        <h3>{{ $totalPengaduan }}</h3>
         <p>Total Pengaduan</p>
     </div>
 
     <div class="stat-card">
         <div class="stat-icon">⏳</div>
-        <h3>0</h3>
+        <h3>{{ $pengaduanDiproses }}</h3>
         <p>Sedang Diproses</p>
     </div>
 
     <div class="stat-card">
         <div class="stat-icon">✅</div>
-        <h3>0</h3>
+        <h3>{{ $pengaduanSelesai }}</h3>
         <p>Pengaduan Selesai</p>
     </div>
 
 </div>
 
 <div class="menu-card">
-
     <h3>📢 Buat Pengaduan Baru</h3>
 
     <p>
@@ -178,11 +178,9 @@
        class="btn-small">
         + Buat Pengaduan
     </a>
-
 </div>
 
 <div class="menu-card">
-
     <h3>📑 Riwayat Pengaduan</h3>
 
     <p>
@@ -190,10 +188,10 @@
         dan tanggapan dari admin.
     </p>
 
-    <span class="btn-small btn-history">
-        Segera tersedia
-    </span>
-
+    <a href="{{ route('mahasiswa.pengaduan.index') }}"
+       class="btn-small btn-history">
+        Lihat Riwayat Pengaduan
+    </a>
 </div>
 
 <form action="{{ route('logout') }}" method="POST">
