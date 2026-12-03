@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ComplaintController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -37,3 +38,18 @@ Route::get('/mahasiswa/dashboard', function () {
 Route::get('/admin/dashboard', function () {
     return view('admin.dashboard');
 })->middleware('auth')->name('admin.dashboard');
+
+// Fitur Pengaduan Mahasiswa
+Route::middleware('auth')->group(function () {
+
+    // Menampilkan formulir pengaduan
+    Route::get('/mahasiswa/pengaduan/create',
+        [ComplaintController::class, 'create']
+    )->name('mahasiswa.pengaduan.create');
+
+    // Menyimpan pengaduan
+    Route::post('/mahasiswa/pengaduan',
+        [ComplaintController::class, 'store']
+    )->name('mahasiswa.pengaduan.store');
+
+});

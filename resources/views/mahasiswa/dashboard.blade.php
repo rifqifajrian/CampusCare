@@ -76,6 +76,43 @@
         padding: 12px 20px;
         border-radius: 8px;
         font-weight: 600;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .btn-small:hover {
+        background: #1e40af;
+        color: white;
+    }
+
+    .btn-history {
+        background: #64748b;
+        cursor: not-allowed;
+        opacity: .7;
+    }
+
+    .success-alert {
+        background: #dcfce7;
+        color: #166534;
+        padding: 14px 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .logout-button {
+        max-width: 180px;
+        width: 100%;
+        background: #dc2626;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .logout-button:hover {
+        background: #b91c1c;
     }
 
     @media(max-width:700px) {
@@ -84,6 +121,12 @@
         }
     }
 </style>
+
+@if (session('success'))
+    <div class="success-alert">
+        {{ session('success') }}
+    </div>
+@endif
 
 <div class="welcome-box">
 
@@ -131,9 +174,10 @@
         oleh pihak pengelola kampus.
     </p>
 
-    <span class="btn-small">
-        Fitur segera tersedia
-    </span>
+    <a href="{{ route('mahasiswa.pengaduan.create') }}"
+       class="btn-small">
+        + Buat Pengaduan
+    </a>
 
 </div>
 
@@ -142,12 +186,12 @@
     <h3>📑 Riwayat Pengaduan</h3>
 
     <p>
-        Nantinya kamu dapat melihat daftar pengaduan,
-        status penanganan, dan tanggapan dari admin.
+        Lihat daftar pengaduan, status penanganan,
+        dan tanggapan dari admin.
     </p>
 
-    <span class="btn-small">
-        Fitur segera tersedia
+    <span class="btn-small btn-history">
+        Segera tersedia
     </span>
 
 </div>
@@ -155,8 +199,7 @@
 <form action="{{ route('logout') }}" method="POST">
     @csrf
 
-    <button type="submit" class="btn"
-        style="max-width:180px;background:#dc2626">
+    <button type="submit" class="logout-button">
         Logout
     </button>
 </form>
