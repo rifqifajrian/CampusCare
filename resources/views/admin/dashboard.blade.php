@@ -217,7 +217,7 @@
         </span>
 
         <h2>
-            Selamat Datang, {{ Auth::user()->name }} 👋
+            Selamat Datang, {{ Auth::user()->name }}
         </h2>
 
         <p>
@@ -275,7 +275,7 @@
 
     {{-- Menu Admin --}}
     <h3 class="section-title">
-        ⚙️ Menu Manajemen
+        Menu Manajemen
     </h3>
 
     <div class="admin-menu-grid">

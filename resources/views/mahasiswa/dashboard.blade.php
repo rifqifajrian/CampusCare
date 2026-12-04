@@ -142,7 +142,7 @@
 {{-- Sambutan Mahasiswa --}}
 <div class="welcome-box">
     <h2>
-        Halo, {{ Auth::user()->name }}! 👋
+        Halo, {{ Auth::user()->name }}!
     </h2>
 
     <p>
@@ -177,7 +177,7 @@
 
 {{-- Buat Pengaduan --}}
 <div class="menu-card">
-    <h3>📢 Buat Pengaduan Baru</h3>
+    <h3>Buat Pengaduan Baru</h3>
 
     <p>
         Temukan fasilitas kampus yang rusak?
@@ -193,7 +193,7 @@
 
 {{-- Riwayat Pengaduan --}}
 <div class="menu-card">
-    <h3>📑 Riwayat Pengaduan</h3>
+    <h3>Riwayat Pengaduan</h3>
 
     <p>
         Lihat daftar pengaduan, status penanganan,
@@ -208,7 +208,7 @@
 
 {{-- Notifikasi --}}
 <div class="menu-card">
-    <h3>🔔 Notifikasi</h3>
+    <h3>Notifikasi</h3>
 
     <p>
         Lihat pemberitahuan terbaru mengenai perubahan
