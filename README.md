@@ -119,6 +119,15 @@ Buka browser dan akses:
 ```text
 http://127.0.0.1:8000
 ```
+## akun demu untuk pengujian
+
+- akun mahasiswa
+email : mahasiswa@test.com
+pw : 	campuscare123
+
+- akun admin
+email : admin@campuscare.test
+pw : Admin12345
 
 ## Struktur Fitur
 
